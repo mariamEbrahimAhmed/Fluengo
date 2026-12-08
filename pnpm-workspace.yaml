@@ -1,0 +1,7 @@
+packages:
+  - apps/web
+  - apps/mobile
+
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
