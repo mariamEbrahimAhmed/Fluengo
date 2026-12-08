@@ -20,7 +20,7 @@ npx tsc --noEmit
 ## Rules
 
 - **Don't repeat yourself.** Before writing UI, check `src/components/` for an existing component or section and reuse it. When the same markup, style or logic appears twice, extract it into a shared component or hook rather than copying it.
-- **Always localize.** No hardcoded user-facing text in components or screens: every string (labels, buttons, placeholders, errors, accessibility labels) goes through the localization layer with a translation key. Add new keys to every language file.
+- **Always localize.** No hardcoded user-facing text in components or screens: every string (labels, buttons, placeholders, errors, accessibility labels) goes through i18next: `const { t } = useTranslation()` then `t('section.key')`. Keys live in `src/i18n/locales/<lang>.json` (English is the source of truth and is type-checked); add every new key to every language file. Setup is in `src/i18n/index.ts`, loaded once in `src/app/_layout.tsx`.
 - This app lives in a pnpm workspace: the root `.npmrc` sets `node-linker=hoisted`, which Metro needs. Don't change it.
 - Only `EXPO_PUBLIC_*` env vars reach the app. The API base URL is `EXPO_PUBLIC_API_URL`.
 - On a physical device `localhost` is the phone, not your Mac: use the Mac's LAN IP in `.env` when testing on a device.
