@@ -7,6 +7,12 @@
     "dev:mobile": "pnpm --filter mobile start",
     "dev:api": "cd apps/api && .venv/bin/fastapi dev app/main.py",
     "build:web": "pnpm --filter web build",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1"
   }
 }
