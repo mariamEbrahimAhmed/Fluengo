@@ -18,7 +18,7 @@ pnpm install
 cd apps/api
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
-cp .env.example .env
+# then fill in apps/api/.env (not committed)
 ```
 
 ## Run
