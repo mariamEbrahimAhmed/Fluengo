@@ -10,7 +10,7 @@ export default function HomeScreen() {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="subtitle">{t('common.appName')}</ThemedText>
+        <ThemedText type="titleLarge">{t('common.appName')}</ThemedText>
       </SafeAreaView>
     </ThemedView>
   );
