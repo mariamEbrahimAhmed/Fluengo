@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Fluengo",
+    "slug": "fluengo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "fluengo",
+    "userInterfaceStyle": "automatic",
+    "ios": {},
+    "android": {
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "server"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFDFA",
+          "dark": {
+            "backgroundColor": "#121019"
+          }
+        }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
