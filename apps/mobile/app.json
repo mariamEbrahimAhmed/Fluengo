@@ -23,6 +23,12 @@
             "backgroundColor": "#121019"
           }
         }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true
+        }
       ]
     ],
     "experiments": {
