@@ -1,26 +1,159 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/*
+ * Fluengo design tokens, from the "Foundations" page of the Fluengo App UI Figma file.
+ * Keep in sync with `apps/mobile/src/constants/theme.ts`.
+ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg-canvas: #fffdfa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ece9fe;
+  --bg-track: #e4e0f7;
+  --border-default: #eee9e2;
+  --text-primary: #26234a;
+  --text-secondary: #4a4770;
+  --text-tertiary: #6b6890;
+  --text-accent: #5a4bd1;
+  --text-on-primary: #ffffff;
+  --text-danger: #c2493f;
+  --action-primary: #5a4bd1;
+  --action-inverse: #000000;
+  --icon-default: #6b6890;
+  --icon-active: #5a4bd1;
+  --icon-system: #000000;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-canvas: #121019;
+    --bg-surface: #1d1a2b;
+    --bg-subtle: #2a2545;
+    --bg-track: #2a2545;
+    --border-default: #302c45;
+    --text-primary: #f2f0fb;
+    --text-secondary: #c9c6e0;
+    --text-tertiary: #a6a2c4;
+    --text-accent: #a497ff;
+    --text-on-primary: #ffffff;
+    --text-danger: #f07a70;
+    --action-primary: #6b5ce7;
+    --action-inverse: #000000;
+    --icon-default: #a6a2c4;
+    --icon-active: #a497ff;
+    --icon-system: #f2f0fb;
   }
 }
 
+@theme inline {
+  /* Colours: bg-canvas, text-primary, border-border, bg-action-primary, ... */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-track: var(--bg-track);
+  --color-border: var(--border-default);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-tertiary: var(--text-tertiary);
+  --color-accent: var(--text-accent);
+  --color-on-primary: var(--text-on-primary);
+  --color-danger: var(--text-danger);
+  --color-action-primary: var(--action-primary);
+  --color-action-inverse: var(--action-inverse);
+  --color-icon-default: var(--icon-default);
+  --color-icon-active: var(--icon-active);
+  --color-icon-system: var(--icon-system);
+
+  --font-sans: var(--font-dm-sans);
+}
+
+@theme {
+  /* Review ratings: the same in light and dark mode. */
+  --color-rating-again: #f2837b;
+  --color-rating-hard: #f5b83d;
+  --color-rating-good: #5cc8a8;
+  --color-rating-easy: #b0a5fa;
+
+  /* Type scale: text-title-h1, text-body-default, ... (size, line height, weight, letter spacing) */
+  --text-wordmark: 46px;
+  --text-wordmark--line-height: 1.1;
+  --text-wordmark--font-weight: 400;
+  --text-wordmark--letter-spacing: -0.01em;
+  --text-review-word: 40px;
+  --text-review-word--line-height: 1.2;
+  --text-review-word--font-weight: 700;
+  --text-review-word--letter-spacing: -0.01em;
+  --text-display-large: 36px;
+  --text-display-large--line-height: 1.15;
+  --text-display-large--font-weight: 700;
+  --text-display-large--letter-spacing: -0.01em;
+  --text-title-large: 32px;
+  --text-title-large--line-height: 1.15;
+  --text-title-large--font-weight: 700;
+  --text-title-large--letter-spacing: -0.01em;
+  --text-title-h2-semibold: 28px;
+  --text-title-h2-semibold--line-height: 1.2;
+  --text-title-h2-semibold--font-weight: 600;
+  --text-title-h2-semibold--letter-spacing: -0.01em;
+  --text-title-h1: 26px;
+  --text-title-h1--line-height: 1.2;
+  --text-title-h1--font-weight: 700;
+  --text-title-h1--letter-spacing: -0.01em;
+  --text-reader: 25px;
+  --text-reader--line-height: 1.45;
+  --text-reader--font-weight: 400;
+  --text-reader--letter-spacing: -0.01em;
+  --text-title-h2: 20px;
+  --text-title-h2--line-height: 1.2;
+  --text-title-h2--font-weight: 700;
+  --text-title-h3: 16px;
+  --text-title-h3--line-height: 1.25;
+  --text-title-h3--font-weight: 600;
+  --text-body-large: 16px;
+  --text-body-large--line-height: 1.4;
+  --text-body-large--font-weight: 400;
+  --text-status-time: 15px;
+  --text-status-time--line-height: 1.2;
+  --text-status-time--font-weight: 600;
+  --text-body-medium: 15px;
+  --text-body-medium--line-height: 1.35;
+  --text-body-medium--font-weight: 500;
+  --text-body-default: 14px;
+  --text-body-default--line-height: 1.4;
+  --text-body-default--font-weight: 400;
+  --text-body-strong: 14px;
+  --text-body-strong--line-height: 1.4;
+  --text-body-strong--font-weight: 600;
+  --text-body-bold: 14px;
+  --text-body-bold--line-height: 1.35;
+  --text-body-bold--font-weight: 700;
+  --text-caption-default: 12px;
+  --text-caption-default--line-height: 1.35;
+  --text-caption-default--font-weight: 400;
+  --text-caption-strong: 12px;
+  --text-caption-strong--line-height: 1.35;
+  --text-caption-strong--font-weight: 600;
+  --text-caption-bold: 12px;
+  --text-caption-bold--line-height: 1.35;
+  --text-caption-bold--font-weight: 700;
+  --text-label-tab: 11px;
+  --text-label-tab--line-height: 1.2;
+  --text-label-tab--font-weight: 500;
+
+  /* Corner radius: rounded-sm, rounded-md, rounded-lg, rounded-pill */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Spacing 4/8/12/16/20/24 is Tailwind's default 4px scale: p-1, p-2, p-3, p-4, p-5, p-6. */
+
+  /* Shadow: shadow-card */
+  --shadow-card: 0 3px 10px rgb(38 35 74 / 0.07);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
   font-family: var(--font-sans), sans-serif;
 }
