@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="186" viewBox="0 0 200 186" fill="none">
+  <g>
+    <path d="M112 6L118 26" stroke-width="8" stroke-linecap="round" stroke="#2F2A5E" />
+  </g>
+  <g>
+    <path d="M132 30L148 17" stroke-width="8" stroke-linecap="round" stroke="#2F2A5E" />
+  </g>
+  <path d="M14 58L98 80L100 162L20 146L14 58Z" fill="#8B80E6" stroke-width="5" stroke-linejoin="round" stroke="#3B3270" />
+  <path d="M186 58L102 80L100 162L180 146L186 58Z" fill="#8B80E6" stroke-width="5" stroke-linejoin="round" stroke="#3B3270" />
+  <path d="M26 46C56 38 82 48 100 66V150C82 134 56 128 30 134L26 46Z" fill="#F4F2FF" stroke-width="5" stroke-linejoin="round" stroke="#3B3270" />
+  <path d="M174 46C144 38 118 48 100 66V150C118 134 144 128 170 134L174 46Z" fill="#F4F2FF" stroke-width="5" stroke-linejoin="round" stroke="#3B3270" />
+  <path d="M78 99.5C81.0376 99.5 83.5 96.1421 83.5 92C83.5 87.8579 81.0376 84.5 78 84.5C74.9624 84.5 72.5 87.8579 72.5 92C72.5 96.1421 74.9624 99.5 78 99.5Z" fill="#2F2A5E" />
+  <path d="M122 99.5C125.038 99.5 127.5 96.1421 127.5 92C127.5 87.8579 125.038 84.5 122 84.5C118.962 84.5 116.5 87.8579 116.5 92C116.5 96.1421 118.962 99.5 122 99.5Z" fill="#2F2A5E" />
+  <path d="M89 104C95 112 105 112 111 104" stroke-width="4.5" stroke-linecap="round" stroke="#2F2A5E" />
+  <path d="M64 111.5C68.9706 111.5 73 109.038 73 106C73 102.962 68.9706 100.5 64 100.5C59.0294 100.5 55 102.962 55 106C55 109.038 59.0294 111.5 64 111.5Z" fill="#F7C4D4" />
+  <path d="M136 111.5C140.971 111.5 145 109.038 145 106C145 102.962 140.971 100.5 136 100.5C131.029 100.5 127 102.962 127 106C127 109.038 131.029 111.5 136 111.5Z" fill="#F7C4D4" />
+</svg>
