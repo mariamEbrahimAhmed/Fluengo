@@ -1,0 +1,13 @@
+# Smoke test: the app opens and shows its name.
+# Runs against Expo Go with `npx expo start` running. On Android pass
+# `-e APP_ID=host.exp.exponent`; once we have a dev build, use its bundle id.
+appId: ${APP_ID}
+env:
+  APP_ID: host.exp.Exponent
+  EXPO_URL: exp://127.0.0.1:8081
+---
+- launchApp
+- openLink: ${EXPO_URL}
+- extendedWaitUntil:
+    visible: 'Fluengo'
+    timeout: 30000
