@@ -1,5 +1,6 @@
 {
   "common": {
-    "appName": "Fluengo"
+    "appName": "Fluengo",
+    "wordmark": "fluengo"
   }
 }
