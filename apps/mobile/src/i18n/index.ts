@@ -2,11 +2,16 @@ import { getLocales } from 'expo-localization';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import ar from './locales/ar.json';
+import de from './locales/de.json';
 import en from './locales/en.json';
 
+// English is the source of truth: every other language must have exactly its keys, or tsc fails.
 export const resources = {
   en: { translation: en },
-} as const;
+  de: { translation: de },
+  ar: { translation: ar },
+} as const satisfies Record<string, { translation: typeof en }>;
 
 export type Language = keyof typeof resources;
 
