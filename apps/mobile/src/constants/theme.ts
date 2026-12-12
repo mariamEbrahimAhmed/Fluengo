@@ -1,6 +1,8 @@
 /**
  * Fluengo design tokens, from the "Foundations" page of the Fluengo App UI Figma file.
- * Keep in sync with `apps/web/src/app/globals.css`.
+ * DEFINED IN THREE FILES. Any change here must be made in all three, in the same change:
+ *   apps/mobile/src/constants/theme.ts, apps/mobile/src/global.css, apps/web/src/app/globals.css
+ * See "Design tokens" in the root CLAUDE.md.
  */
 
 import { Platform, type TextStyle } from 'react-native';
