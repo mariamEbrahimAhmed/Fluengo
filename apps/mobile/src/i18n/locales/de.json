@@ -3,5 +3,13 @@
     "appName": "Fluengo",
     "wordmark": "fluengo",
     "loading": "Wird geladen"
+  },
+  "review": {
+    "rating": {
+      "again": "Nochmal",
+      "hard": "Schwer",
+      "good": "Gut",
+      "easy": "Einfach"
+    }
   }
 }
