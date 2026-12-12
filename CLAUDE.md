@@ -11,6 +11,8 @@ Monorepo: FastAPI backend, Next.js web app, Expo React Native mobile app.
 5. Branches: work on `feature/*`, `bugfix/*` or `chore/*` branched from `develop`. Flow: `develop` → `test` → `master` (production).
 6. Remove framework starter/demo content (logos, welcome text, sample screens) rather than building on it.
 7. Before calling a task done, run the checks for every app you touched (see each app's CLAUDE.md).
+8. **Similar components are one component with variants.** If two pieces of UI look alike and differ only in size, colour, an icon or what sits at the end (e.g. settings row, notebook row, review option), build one component with a `variant`/`size` prop or an optional slot, not two components. Components exist to remove duplication. Before creating a component, check whether an existing one can take a variant instead.
+9. **Keep it simple.** Prefer the plainest code that works over clever abstractions: few props, no layers "for later", no generic helpers until something is used twice. Only add complexity when leaving it out would cause a real bug (accessibility, crashes, wrong data).
 
 ## Design tokens (strict)
 
