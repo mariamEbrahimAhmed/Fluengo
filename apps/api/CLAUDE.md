@@ -1,11 +1,15 @@
 # Fluengo API (FastAPI)
 
-## Structure
+## Structure (by feature)
 
 - `app/main.py`: app instance, CORS, router registration
-- `app/config.py`: settings via `pydantic-settings`, read from `.env`
-- `app/api/routes/`: one module per resource, each exposes `router`; register it in `main.py` under the `/api` prefix
-- `tests/`: pytest, using `fastapi.testclient.TestClient`
+- `app/core/`: code every feature shares
+  - `config.py`: settings via `pydantic-settings`, read from `.env`
+- `app/<feature>/` (`users`, `health`, later `words`, `stories`, `reviews`): everything about one feature
+  - `router.py`: endpoints, exposes `router`; register it in `main.py` under the `/api` prefix
+  - `schemas.py`: Pydantic request/response models and enums
+  - `models.py` (database tables) and `service.py` (logic): only once there is something to put in them
+- `tests/`: mirrors `app/` (`tests/core/`, `tests/health/`…), pytest with `fastapi.testclient.TestClient`
 
 ## Commands (run in `apps/api`)
 
@@ -19,7 +23,7 @@
 ## Rules
 
 - Add dependencies to `pyproject.toml`, never `pip install` ad hoc.
-- New config goes in `Settings` in `app/config.py` and in `.env`, never hardcoded.
+- New config goes in `Settings` in `app/core/config.py` and in `.env`, never hardcoded.
 - Type-annotate route handlers and use Pydantic models for request and response bodies.
 - Every new route gets a test.
 - Done means: `pytest` and `ruff check` pass.
