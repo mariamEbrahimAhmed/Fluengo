@@ -1,6 +1,7 @@
 {
   "common": {
     "appName": "Fluengo",
-    "wordmark": "fluengo"
+    "wordmark": "fluengo",
+    "loading": "Loading"
   }
 }
