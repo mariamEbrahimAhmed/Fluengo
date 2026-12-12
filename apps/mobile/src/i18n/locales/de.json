@@ -1,6 +1,15 @@
 {
   "common": {
     "appName": "Fluengo",
-    "wordmark": "fluengo"
+    "wordmark": "fluengo",
+    "loading": "Wird geladen"
+  },
+  "review": {
+    "rating": {
+      "again": "Nochmal",
+      "hard": "Schwer",
+      "good": "Gut",
+      "easy": "Einfach"
+    }
   }
 }

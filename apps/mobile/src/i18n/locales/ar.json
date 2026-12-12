@@ -1,6 +1,15 @@
 {
   "common": {
     "appName": "Fluengo",
-    "wordmark": "fluengo"
+    "wordmark": "fluengo",
+    "loading": "جارٍ التحميل"
+  },
+  "review": {
+    "rating": {
+      "again": "مرة أخرى",
+      "hard": "صعب",
+      "good": "جيد",
+      "easy": "سهل"
+    }
   }
 }

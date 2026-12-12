@@ -5,3 +5,8 @@ packages:
 allowBuilds:
   sharp: false
   unrs-resolver: false
+
+overrides:
+  # NativeWind v5 (react-native-css) borrows @expo/metro-config's lightningcss and
+  # fails with "failed to deserialize" on newer versions. Remove once NativeWind is stable.
+  '@expo/metro-config>lightningcss': 1.30.1
