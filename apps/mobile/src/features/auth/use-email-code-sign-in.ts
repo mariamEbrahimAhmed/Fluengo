@@ -1,33 +1,10 @@
-import { isClerkAPIResponseError, useSignIn, useSignUp } from '@clerk/expo';
+import { useSignIn, useSignUp } from '@clerk/expo';
 import { useState } from 'react';
+
+import { CLERK_EMAIL_NOT_FOUND, clerkErrorCode, errorKey, type SignInError } from './clerk-errors';
 
 /** `email` while the user types their email, `code` once a code has been sent. */
 export type SignInStep = 'email' | 'code';
-
-/** Our message for a failed step: shown as `t('auth.errors.<key>')`. */
-export type SignInError = 'invalidEmail' | 'wrongCode' | 'generic';
-
-/**
- * Clerk API error codes we show our own message for; any other code shows `generic`.
- * Codes from Clerk's list in `@clerk/shared` (`unstable__errors` in localization.d.ts).
- */
-const CLERK_ERRORS: Record<string, SignInError> = {
-  form_param_format_invalid: 'invalidEmail',
-  form_param_nil: 'invalidEmail',
-  form_code_incorrect: 'wrongCode',
-};
-
-/** Returned when no account has this email: we sign up instead. */
-const CLERK_EMAIL_NOT_FOUND = 'form_identifier_not_found';
-
-function clerkErrorCode(error: unknown): string | undefined {
-  return isClerkAPIResponseError(error) ? error.errors[0]?.code : undefined;
-}
-
-function errorKey(error: unknown): SignInError {
-  const code = clerkErrorCode(error);
-  return (code && CLERK_ERRORS[code]) || 'generic';
-}
 
 /**
  * Sign in with a 6-digit code sent by email, or sign up when the email is new (no passwords).
