@@ -11,6 +11,9 @@
  */
 
 :root {
+  /* 1rem = 16pt, as on the web, so Tailwind sizes match Figma (p-6 = 24, h-13 = 52).
+     Without it NativeWind assumes 14 and every size comes out 12.5% too small. */
+  font-size: 16px;
   --bg-canvas: #fffdfa;
   --bg-surface: #ffffff;
   --bg-subtle: #ece9fe;

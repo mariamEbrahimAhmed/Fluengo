@@ -25,4 +25,5 @@ npx tsc --noEmit
 - Only `EXPO_PUBLIC_*` env vars reach the app. The API base URL is `EXPO_PUBLIC_API_URL`.
 - On a physical device `localhost` is the phone, not your Mac: use the Mac's LAN IP in `.env` when testing on a device.
 - Build UI with `ThemedText` / `ThemedView` so light and dark mode work.
+- **Style layout with NativeWind classes, never numbers.** Spacing, sizes and radius come from the Tailwind scale (`gap-2` = 8, `p-6` = 24, `h-13` = 52, `rounded-md`): no `StyleSheet.create` with `padding: 24`, `gap: 8` and the like, and no numeric spacing in `style` props. 1rem is 16pt (`font-size: 16px` in `src/global.css`); don't remove it or every size shrinks by 12.5%. Use an arbitrary value (`h-[46px]`) only when Figma gives a size that is off the scale, and `Spacing` from `theme.ts` only where a class can't reach (animated styles).
 - Done means: `lint` and `tsc --noEmit` pass.
