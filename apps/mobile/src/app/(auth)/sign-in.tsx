@@ -162,7 +162,8 @@ function EmailStep({ email, onChangeEmail, error, loading, onSubmit }: EmailStep
       <Button
         label={t('auth.sendCode')}
         onPress={onSubmit}
-        disabled={loading || email.trim() === ''}
+        loading={loading}
+        disabled={email.trim() === ''}
       />
     </>
   );
@@ -206,7 +207,12 @@ function CodeStep({
         returnKeyType="done"
         onSubmitEditing={onSubmit}
       />
-      <Button label={t('auth.verify')} onPress={onSubmit} disabled={loading || code.length < 6} />
+      <Button
+        label={t('auth.verify')}
+        onPress={onSubmit}
+        loading={loading}
+        disabled={code.length < 6}
+      />
       <View className="flex-row justify-between">
         <TextLink label={t('auth.resend')} onPress={onResend} disabled={loading} />
         <TextLink label={t('auth.changeEmail')} onPress={onChangeEmail} disabled={loading} />

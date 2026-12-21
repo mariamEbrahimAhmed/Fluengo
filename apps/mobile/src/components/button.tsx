@@ -1,6 +1,7 @@
-import { Pressable, type PressableProps } from 'react-native';
+import { ActivityIndicator, Pressable, type PressableProps } from 'react-native';
 
 import type { ThemeColor } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 import { Icon, type IconName } from './icons';
 import { ThemedText } from './themed-text';
@@ -16,6 +17,8 @@ export type ButtonProps = Omit<PressableProps, 'children'> & {
   shape?: ButtonShape;
   /** Optional leading icon, 20pt. */
   icon?: IconName;
+  /** While something runs: shows a spinner instead of the label and ignores presses. */
+  loading?: boolean;
 };
 
 const VARIANTS = {
@@ -30,21 +33,41 @@ const SHAPES = {
 };
 
 /** The app's button. It fills its container's width; wrap it to make it narrower. */
-export function Button({ label, variant = 'primary', shape = 'pill', icon, ...rest }: ButtonProps) {
+export function Button({
+  label,
+  variant = 'primary',
+  shape = 'pill',
+  icon,
+  loading = false,
+  disabled,
+  ...rest
+}: ButtonProps) {
+  const theme = useTheme();
   const { className, text } = VARIANTS[variant];
   const textColor: ThemeColor = text;
 
   return (
     <Pressable
       accessibilityRole="button"
-      // Pressed and disabled looks are not in Figma: assumed.
-      className={`flex-row items-center justify-center gap-2.5 px-6 active:opacity-85 disabled:opacity-50 ${SHAPES[shape]} ${className}`}
+      // The spinner hides the label: keep it for screen readers.
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: disabled || loading, busy: loading }}
+      disabled={disabled || loading}
+      // Pressed, disabled and loading looks are not in Figma: assumed. Loading stays at full
+      // opacity so the spinner reads as "working", not "unavailable".
+      className={`flex-row items-center justify-center gap-2.5 px-6 active:opacity-85 ${loading ? '' : 'disabled:opacity-50'} ${SHAPES[shape]} ${className}`}
       {...rest}
     >
-      {icon && <Icon name={icon} size={20} color={textColor} />}
-      <ThemedText type="bodyBold" themeColor={textColor} numberOfLines={1}>
-        {label}
-      </ThemedText>
+      {loading ? (
+        <ActivityIndicator color={theme[textColor]} />
+      ) : (
+        <>
+          {icon && <Icon name={icon} size={20} color={textColor} />}
+          <ThemedText type="bodyBold" themeColor={textColor} numberOfLines={1}>
+            {label}
+          </ThemedText>
+        </>
+      )}
     </Pressable>
   );
 }
