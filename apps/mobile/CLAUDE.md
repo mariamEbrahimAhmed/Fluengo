@@ -4,8 +4,13 @@
 
 ## Structure
 
-- `src/app/`: Expo Router screens (`_layout.tsx` defines navigators)
-- `src/components/`, `src/hooks/`, `src/constants/theme.ts`: shared UI, theme colours and fonts
+Shared building blocks by layer, app logic by feature (like the API's `app/<feature>/`):
+
+- `src/app/`: Expo Router screens only (`_layout.tsx` defines navigators). Every file here is a route, so keep screens thin: layout and wiring, with the logic imported from a feature.
+- `src/features/<feature>/` (`auth`, later `users`, `words`, `stories`, `reviews`): everything about one feature: its hooks, API calls (React Query) and feature-only components. A feature imports from the shared folders, never from another feature's files.
+- `src/components/`: the design system (`Button`, `TextField`, `ListRow`…). Generic, no feature logic: if a component only makes sense for one feature, it goes in that feature.
+- `src/hooks/`: generic hooks any screen can use (`use-theme`, `use-color-scheme`).
+- `src/constants/theme.ts`, `src/i18n/`: theme tokens and translations.
 - Import alias `@/*` → `src/*`
 
 ## Commands (run in `apps/mobile`)
