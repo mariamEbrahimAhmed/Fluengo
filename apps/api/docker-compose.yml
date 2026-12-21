@@ -1,0 +1,15 @@
+# Local Postgres for development: `docker compose up -d` in apps/api.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: fluengo
+      POSTGRES_PASSWORD: fluengo
+      POSTGRES_DB: fluengo
+    ports:
+      - "5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+
+volumes:
+  db:
