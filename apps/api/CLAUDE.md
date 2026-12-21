@@ -2,9 +2,10 @@
 
 ## Structure (by feature)
 
-- `app/main.py`: app instance, CORS, router registration
+- `app/main.py`: app instance, logging, CORS, error handlers, router registration
 - `app/core/`: code every feature shares
   - `config.py`: settings via `pydantic-settings`, read from `.env`
+  - `errors/`: `codes.py` (every `ErrorCode` with its HTTP status and message), `schemas.py` (the one error response shape), `handlers.py` (`AppError` and the exception handlers)
 - `app/<feature>/` (`users`, `health`, later `words`, `stories`, `reviews`): everything about one feature
   - `router.py`: endpoints, exposes `router`; register it in `main.py` under the `/api` prefix
   - `schemas.py`: Pydantic request/response models and enums
@@ -26,4 +27,6 @@
 - New config goes in `Settings` in `app/core/config.py` and in `.env`, never hardcoded.
 - Type-annotate route handlers and use Pydantic models for request and response bodies.
 - Every new route gets a test.
+- Fail a request with `raise AppError(ErrorCode.X)`, never `HTTPException`: every error must have the shared shape. New codes go in `app/core/errors/codes.py`.
+- Create a feature's files only when they have content: no empty placeholder modules.
 - Done means: `pytest` and `ruff check` pass.
