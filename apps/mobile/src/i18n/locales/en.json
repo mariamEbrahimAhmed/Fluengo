@@ -11,5 +11,25 @@
       "good": "Good",
       "easy": "Easy"
     }
+  },
+  "auth": {
+    "title": "Welcome to Fluengo",
+    "subtitle": "Enter your email and we'll send you a code to sign in.",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Send code",
+    "codeTitle": "Check your email",
+    "codeSubtitle": "We sent a 6-digit code to {{email}}.",
+    "code": "Code",
+    "verify": "Continue",
+    "resend": "Send a new code",
+    "changeEmail": "Use another email",
+    "signedInAs": "Signed in as {{email}}",
+    "signOut": "Sign out",
+    "errors": {
+      "invalidEmail": "Enter a valid email address.",
+      "wrongCode": "That code is wrong. Check it and try again.",
+      "generic": "Something went wrong. Try again."
+    }
   }
 }

@@ -11,5 +11,25 @@
       "good": "Gut",
       "easy": "Einfach"
     }
+  },
+  "auth": {
+    "title": "Willkommen bei Fluengo",
+    "subtitle": "Gib deine E-Mail-Adresse ein, und wir schicken dir einen Code zum Anmelden.",
+    "email": "E-Mail",
+    "emailPlaceholder": "du@beispiel.de",
+    "sendCode": "Code senden",
+    "codeTitle": "Schau in dein Postfach",
+    "codeSubtitle": "Wir haben einen 6-stelligen Code an {{email}} geschickt.",
+    "code": "Code",
+    "verify": "Weiter",
+    "resend": "Neuen Code senden",
+    "changeEmail": "Andere E-Mail verwenden",
+    "signedInAs": "Angemeldet als {{email}}",
+    "signOut": "Abmelden",
+    "errors": {
+      "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+      "wrongCode": "Der Code stimmt nicht. Prüfe ihn und versuche es noch einmal.",
+      "generic": "Etwas ist schiefgelaufen. Versuche es noch einmal."
+    }
   }
 }
