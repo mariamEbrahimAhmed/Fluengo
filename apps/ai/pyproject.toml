@@ -1,14 +1,10 @@
 [project]
-name = "fluengo-api"
+name = "fluengo-ai"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.115",
     "pydantic-settings>=2.6",
-    "sqlalchemy>=2.0",
-    "psycopg[binary]>=3.2",
-    "alembic>=1.14",
-    "clerk-backend-api>=3.0",
 ]
 
 [project.optional-dependencies]
